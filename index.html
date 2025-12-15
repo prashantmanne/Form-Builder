@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assests/css/style.css">
+</head>
+
+<body>
+    
+    <div class="main">
+        <h4>FormCrafter</h4>
+        <select id="select">
+            <option value="Text">TEXT</option>
+            <option value="Number">Number</option>
+            <option value="Email">Email</option>
+            <option value="Checkbox">Checkbox</option>
+            <option value="Radio">Radio</option>
+            <option value="Select">Select</option>
+            <option value="Submit">Submit</option>
+
+        </select>
+        <button onclick="fun1()" class="btn_open">Click</button>
+
+        <p class="text_main">Please choose the section from above that you would like to add to your form</p>
+        <div class="box">
+            <p class="p_10">CREATE YOUR FORM</p>
+
+
+
+
+        </div>
+    </div>
+
+    <script>
+        let box = document.querySelector(".box")
+        let sel = document.getElementById("select")
+
+        function fun1() {
+            if (sel.value === "Text") {
+                Input("text", "txt1", "btn1","in1")
+            }
+
+            if (sel.value === "Number") {
+                Input("number", "txt2", "btn2","in2")
+            }
+
+            if (sel.value === "Email") {
+                Input("email", "txt3", "btn3","in3")
+            }
+
+            if (sel.value === "Checkbox") {
+                Group("Checkbox", "txt4", "btn4","in4")
+            }
+
+            if (sel.value === "Radio") {
+                Group("Radio", "txt5", "btn5","in5")
+            }
+
+            if (sel.value === "Select") {
+                Group("Select", "txt6", "btn6","in6")
+            }
+            if (sel.value === "Submit") {
+                createBtn("Submit", "mainbtn")
+               
+                 let result = confirm("Do you want to continue?");
+        if (result) {
+            console.log("User pressed OK");
+            let p=document.querySelector(".p_10")
+            p.innerHTML="Fill The Details"
+              let box = document.querySelector(".box")
+              let k1=document.querySelectorAll("#kk")
+            sel10.remove()
+            btn_10.remove()
+            text_10.remove()
+            box.classList.add("add_10")
+           
+
+            document.querySelectorAll(".cross").forEach(c => c.remove())
+             let col=document.querySelectorAll("#kk").forEach((e)=>{
+                e.classList.add("col")
+            })
+           
+        } else {
+            console.log("User pressed Cancel");
+        }
+            }
+        }
+
+
+
+        function Input(type, txtClass, btnClass,inimp) {
+            let wrapper = document.createElement("div")
+            wrapper.classList.add("inputs" + type)
+            wrapper.innerHTML = `
+        <input type="text" class="${txtClass}" required id="kk">
+        <button class="${btnClass}">Done</button>
+        <input type="${type}" placeholder="${type}" class="${inimp}">
+        <span class="cross"><i>X</i></span>
+    `
+            box.appendChild(wrapper)
+
+            let btn = wrapper.querySelector("." + btnClass)
+            let txt = wrapper.querySelector("." + txtClass)
+            btn.addEventListener("click", () => {
+                txt.classList.add("add")
+                txt.value = txt.value + ":"
+                txt.readOnly = true;
+                btn.remove()
+            })
+            let back = wrapper.querySelector(".cross")
+            back.addEventListener("click", () => {
+                wrapper.style.display = "none"
+            })
+           
+        }
+
+        function Group(type, txtClass, btnClass,inimp) {
+            let wrapper = document.createElement("div")
+            wrapper.classList.add("inputs" + type)
+            wrapper.innerHTML = `
+        <input type="text" class="${txtClass}" required id="kk">
+        <button class="${btnClass}">Done</button>
+        <div class="seprate">
+            <input type="text" class="crs">
+            <span>
+                <button class="add1">Add</button>
+                <button class="done">Done</button>
+            
+            </span>
+            <div class="ins">
+                </div>
+          
+        </div>
+        <span class="cross"><i>X</i></span>
+    `
+            box.appendChild(wrapper)
+
+            let btn = wrapper.querySelector("." + btnClass)
+            let txt = wrapper.querySelector("." + txtClass)
+            let sadd = wrapper.querySelector(".add1")
+            let sdone = wrapper.querySelector(".done")
+            let back = wrapper.querySelector(".cross")
+            let insert = wrapper.querySelector(".ins")
+            let crsm = wrapper.querySelector(".crs").value
+
+            btn.addEventListener("click", () => {
+                txt.classList.add("add")
+                txt.value = txt.value + ":"
+                txt.readOnly = true;
+                btn.remove()
+            })
+
+            back.addEventListener("click", () => {
+                wrapper.style.display = "none"
+            })
+           
+                if (type == "Checkbox") {
+                sadd.addEventListener("click", () => {
+                    let crsm = wrapper.querySelector(".crs")
+                    let l1 = document.createElement("input")
+                    l1.classList.add(`${inimp}`)
+                    let label = document.createElement("label");
+                    let divmain = document.createElement("div")
+                    divmain.classList.add("div_main")
+                    l1.type = "checkbox"
+                    l1.value = crsm.value
+                    l1.id = "chk" + crsm.value
+                    label.setAttribute("for", l1.id)
+                    label.textContent =crsm.value;
+                    insert.appendChild(divmain)
+                     divmain.appendChild(l1)
+                    divmain.appendChild(label)
+
+                    insert.appendChild(document.createElement("br"));
+                    crsm.value=" "
+
+
+                })}
+                if (type == "Radio") {
+                     sadd.addEventListener("click", () => {
+                    let crsm = wrapper.querySelector(".crs")
+                    let l1 = document.createElement("input")
+                      l1.classList.add(`${inimp}`)
+                    let divmain = document.createElement("div")
+                    let label = document.createElement("label");
+                    divmain.classList.add("div_main")
+                    l1.type = "radio"
+                    l1.name = "radiogroup"
+                    l1.value = crsm.value
+                    l1.id = "chk" + crsm
+                    label.setAttribute("for", l1.id)
+                    label.textContent =crsm.value;
+                    insert.appendChild(divmain)
+                      divmain.appendChild(l1)
+                    divmain.appendChild(label)
+                    insert.appendChild(document.createElement("br"));
+                    crsm.value=""
+                })}
+                if (type == "Select") {
+                      let l1 = document.createElement("select")
+                        l1.classList.add(`${inimp}`)
+                        insert.appendChild(l1)
+
+                 sadd.addEventListener("click", () => {
+                    let crsm = wrapper.querySelector(".crs")
+                   
+                    let opt = document.createElement("option")
+                    opt.innerHTML = crsm.value
+                    l1.appendChild(opt)
+                    l1.value = crsm
+                    crsm.value=""
+                }
+                      )}
+            sdone.addEventListener("click", () => {
+                let sadd = wrapper.querySelector(".add1")
+                let sdone = wrapper.querySelector(".done")
+                let crsm = wrapper.querySelector(".crs")
+                sadd.remove()
+                sdone.remove()
+                crsm.remove()
+
+
+            })
+        }
+        let sel10 = document.querySelector("#select")
+        let main_10 = document.querySelector(".box")
+        let btn_10 = document.querySelector(".btn_open")
+        let text_10 = document.querySelector(".text_main")
+      
+     
+        function createBtn(type, classname) {
+
+           let wrapper = document.createElement("div")
+    wrapper.classList.add("inputs" + type)
+    wrapper.innerHTML = `<input type="submit" class="${classname}">`
+    box.appendChild(wrapper)
+    let btn_10=wrapper.querySelector("."+classname)
+      box.style.color = "white";
+      
+
+  btn_10.addEventListener("click", () => {
+    box.classList.add("navyblue")
+     let p=document.querySelector(".p_10")
+            p.innerHTML="Data Submitted"
+    let in1=document.querySelector(".in1")
+     let in2=document.querySelector(".in2")
+      let in3=document.querySelector(".in3")
+     
+        if (in1) { in1.classList.add("add_20"); in1.readOnly = true }
+        if (in2) { in2.classList.add("add_20"); in2.readOnly = true }
+        if (in3) { in3.classList.add("add_20"); in3.readOnly = true }
+       document.querySelectorAll(".in4").forEach(cb => {
+            let parent = cb.parentElement
+            if (!cb.checked) {
+                parent.remove() 
+            } else {
+                cb.remove() 
+            }
+        });
+
+        
+        let selectedRadio = document.querySelector(".in5:checked")
+        document.querySelectorAll(".in5").forEach(rb => {
+            let parent = rb.parentElement
+            if (rb !== selectedRadio) {
+                parent.remove() 
+            } else {
+                rb.remove() 
+            }
+        });
+
+       
+        let sel = document.querySelector(".in6")
+        if (sel) {
+            let selectedText = sel.options[sel.selectedIndex].text
+            let span = document.createElement("span")
+            span.textContent = selectedText
+            sel.replaceWith(span)
+        }
+        btn_10.remove()
+    })
+
+
+  }
+  
+
+    </script>
+
+
+    </script>
+</body>
+
+</html>
